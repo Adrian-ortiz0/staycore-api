@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: staycore-db
+    environment:
+      POSTGRES_DB: staycore
+      POSTGRES_USER: staycore_user
+      POSTGRES_PASSWORD: staycore_pass
+    ports:
+      - "5435:5432"
+    volumes:
+      - staycore_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U staycore_user -d staycore"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  staycore_data:
